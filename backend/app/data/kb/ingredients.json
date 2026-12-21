@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ING-0001",
+    "canonical_name": "paracetamol",
+    "synonyms": ["acetaminophen", "N-acetyl-p-aminophenol"],
+    "classes": ["analgesic", "antipyretic"],
+    "narrow_window": false,
+    "source": "NHS, Paracetamol for adults (https://www.nhs.uk/medicines/paracetamol-for-adults/)",
+    "review_status": "demonstration_unreviewed"
+  },
+  {
+    "id": "ING-0002",
+    "canonical_name": "ibuprofen",
+    "synonyms": [],
+    "classes": ["nsaid", "analgesic", "anti-inflammatory"],
+    "narrow_window": false,
+    "source": "NHS, Ibuprofen for adults (https://www.nhs.uk/medicines/ibuprofen-for-adults/)",
+    "review_status": "demonstration_unreviewed"
+  },
+  {
+    "id": "ING-0003",
+    "canonical_name": "warfarin",
+    "synonyms": ["warfarin sodium"],
+    "classes": ["anticoagulant"],
+    "narrow_window": true,
+    "source": "NHS, Warfarin (https://www.nhs.uk/medicines/warfarin/)",
+    "review_status": "demonstration_unreviewed"
+  },
+  {
+    "id": "ING-0004",
+    "canonical_name": "levothyroxine",
+    "synonyms": ["levothyroxine sodium", "L-thyroxine", "thyroxine"],
+    "classes": ["thyroid hormone"],
+    "narrow_window": false,
+    "source": "NHS, Levothyroxine (https://www.nhs.uk/medicines/levothyroxine/)",
+    "review_status": "demonstration_unreviewed"
+  },
+  {
+    "id": "ING-0005",
+    "canonical_name": "calcium carbonate",
+    "synonyms": ["calcium"],
+    "classes": ["mineral supplement", "antacid"],
+    "narrow_window": false,
+    "source": "DailyMed, TUMS calcium carbonate label (https://dailymed.nlm.nih.gov/)",
+    "review_status": "demonstration_unreviewed"
+  }
+]

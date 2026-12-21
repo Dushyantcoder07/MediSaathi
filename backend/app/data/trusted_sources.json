@@ -1,0 +1,42 @@
+[
+  {
+    "domain": "nhs.uk",
+    "tier": "official",
+    "note": "UK National Health Service medicine information"
+  },
+  {
+    "domain": "dailymed.nlm.nih.gov",
+    "tier": "official",
+    "note": "US National Library of Medicine drug labels"
+  },
+  {
+    "domain": "medlineplus.gov",
+    "tier": "official",
+    "note": "US National Library of Medicine patient information"
+  },
+  {
+    "domain": "fda.gov",
+    "tier": "official",
+    "note": "US Food and Drug Administration"
+  },
+  {
+    "domain": "who.int",
+    "tier": "official",
+    "note": "World Health Organization"
+  },
+  {
+    "domain": "1mg.com",
+    "tier": "pharmacy_listing",
+    "note": "Online pharmacy product listings"
+  },
+  {
+    "domain": "netmeds.com",
+    "tier": "pharmacy_listing",
+    "note": "Online pharmacy product listings"
+  },
+  {
+    "domain": "pharmeasy.in",
+    "tier": "pharmacy_listing",
+    "note": "Online pharmacy product listings"
+  }
+]

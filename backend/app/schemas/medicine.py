@@ -18,7 +18,7 @@ class MedicineIngredientRead(BaseModel):
 
     id: int
     name_raw: str
-    canonical_ingredient_id: int | None = None  # None means an unmapped ingredient
+    canonical_ingredient_id: str | None = None  # None means an unmapped ingredient
     strength_value: Decimal | None = None
     strength_unit: str | None = None
     strength_basis: str | None = None  # per_unit | per_ml

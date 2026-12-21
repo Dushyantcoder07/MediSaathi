@@ -10,7 +10,9 @@ from app.schemas.item_fields import ITEM_FIELD_NAMES, FieldValue
 PrescriptionStatus = Literal[
     "uploaded", "reading_text", "extracting", "needs_review", "needs_manual_entry", "failed"
 ]
-UploadRejectReason = Literal["unsupported_type", "too_large", "too_many_pages", "unreadable"]
+UploadRejectReason = Literal[
+    "unsupported_type", "too_large", "too_many_pages", "too_many_files", "unreadable"
+]
 
 
 def _check_field_names(names):

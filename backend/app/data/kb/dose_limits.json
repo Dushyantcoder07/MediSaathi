@@ -1,0 +1,24 @@
+[
+  {
+    "id": "rule-dose-001",
+    "ingredient_id": "ING-0001",
+    "age_min": 12,
+    "age_max": 15,
+    "max_daily_amount": "3000",
+    "unit": "mg",
+    "note": "Age 12 to 15: 500 mg to 750 mg per dose, at most 4 doses in 24 hours.",
+    "source": "NHS, Paracetamol for children (https://www.nhs.uk/medicines/paracetamol-for-children/)",
+    "review_status": "demonstration_unreviewed"
+  },
+  {
+    "id": "rule-dose-002",
+    "ingredient_id": "ING-0001",
+    "age_min": 16,
+    "age_max": null,
+    "max_daily_amount": "4000",
+    "unit": "mg",
+    "note": "Age 16 and over: at most 4,000 mg in 24 hours.",
+    "source": "NHS, Paracetamol for adults (https://www.nhs.uk/medicines/paracetamol-for-adults/)",
+    "review_status": "demonstration_unreviewed"
+  }
+]

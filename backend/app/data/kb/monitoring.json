@@ -1,0 +1,11 @@
+[
+  {
+    "id": "rule-mon-001",
+    "ingredient_id": "ING-0003",
+    "guidance_en": "Warfarin treatment needs regular INR blood tests and a recorded monitoring plan.",
+    "guidance_hi": null,
+    "keywords": ["INR", "blood test", "monitoring", "anticoagulant clinic"],
+    "source": "NHS, Warfarin – monitoring and dose (https://www.nhs.uk/medicines/warfarin/)",
+    "review_status": "demonstration_unreviewed"
+  }
+]
