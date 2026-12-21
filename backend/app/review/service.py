@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import importlib
 import importlib.util
+import re
 from datetime import datetime
+from decimal import Decimal, InvalidOperation
 from typing import Mapping
 
 from sqlalchemy import delete, select
@@ -15,6 +17,7 @@ from app.extraction.regimen import parse_regimen
 from app.models import (
     ConfirmedMedicine,
     DoseEvent,
+    MedicineIngredient,
     Prescription,
     PrescriptionItem,
 )
@@ -24,6 +27,18 @@ from app.review.core import can_accept
 from app.schemas.item_fields import ITEM_FIELD_NAMES, FieldValue, Provenance
 from app.schemas.medicine import MedicineUpdate
 from app.schemas.prescription import ItemCreate
+
+_CONFIRMED_PROVENANCES = {
+    Provenance.PACK_SCAN,
+    Provenance.WEB_LOOKUP,
+    Provenance.KNOWLEDGE_BASE,
+    Provenance.USER_ENTERED,
+}
+_INGREDIENT_SPLIT = re.compile(r"\s*(?:;|\+|,|\band\b|\bwith\b)\s*", re.IGNORECASE)
+_INGREDIENT_AMOUNT = re.compile(
+    r"(\d+(?:[.,]\d+)?)\s*(mcg|µg|ug|mg|gm|g|ml|iu)?", re.IGNORECASE
+)
+_PER_ML = re.compile(r"/\s*(?:\d+(?:[.,]\d+)?\s*)?ml\b", re.IGNORECASE)
 
 
 def _field_map(raw: Mapping[str, object] | None) -> dict[str, FieldValue]:
@@ -168,6 +183,72 @@ def _value(fields: Mapping[str, FieldValue], name: str) -> str | None:
     return field.value if field is not None else None
 
 
+def _replace_with_confirmed_ingredients(
+    session: Session, medicine: ConfirmedMedicine, fields: Mapping[str, FieldValue]
+) -> None:
+    """Use User-confirmed pack/web/KB/typed ingredients for safety checks.
+
+    The resolver may also link a knowledge base record, but a value the User confirmed
+    from a pack, a web page, the knowledge base, or their own typing is the authoritative
+    ingredient list. Replacing (rather than adding) avoids double-counting exposure.
+    """
+    field = fields.get("active_ingredient")
+    if (
+        field is None
+        or not field.value
+        or field.provenance not in _CONFIRMED_PROVENANCES
+    ):
+        return
+    index = resolver_service.build_knowledge_index(session)
+    for row in list(medicine.ingredients):
+        session.delete(row)
+    session.flush()
+    for part in _INGREDIENT_SPLIT.split(field.value):
+        part = part.strip()
+        if not part:
+            continue
+        match = _INGREDIENT_AMOUNT.search(part)
+        value = None
+        unit = None
+        name = part
+        if match is not None:
+            raw_unit = match.group(2)
+            # Do not read the digits in names such as "Vitamin B12" as a strength.
+            embedded = (
+                raw_unit is None
+                and match.start() > 0
+                and part[match.start() - 1].isalnum()
+            )
+            if embedded:
+                match = None
+        if match is not None:
+            try:
+                value = Decimal(match.group(1).replace(",", "."))
+            except InvalidOperation:
+                value = None
+            unit = match.group(2).casefold() if match.group(2) else None
+            name = f"{part[: match.start()]} {part[match.end():]}".strip(" -")
+        if not name:
+            continue
+        canonical = resolver_service.core.canonicalize_ingredient(name, index)
+        basis = None
+        if value is not None:
+            basis = "per_ml" if _PER_ML.search(part) else "per_unit"
+        session.add(
+            MedicineIngredient(
+                medicine_id=medicine.id,
+                name_raw=name,
+                canonical_ingredient_id=canonical.ingredient_id,
+                strength_value=value,
+                strength_unit=unit,
+                strength_basis=basis,
+                provenance=field.provenance.value,
+            )
+        )
+    session.flush()
+    session.expire(medicine, ["ingredients"])
+
+
 def accept_item(session: Session, item: PrescriptionItem) -> ConfirmedMedicine:
     if item.state == "accepted":
         raise AppError(
@@ -227,6 +308,7 @@ def accept_item(session: Session, item: PrescriptionItem) -> ConfirmedMedicine:
     session.add(medicine)
     session.flush()
     resolver_service.resolve_medicine(session, medicine)
+    _replace_with_confirmed_ingredients(session, medicine, fields)
     item.state = "accepted"
     session.commit()
     session.refresh(medicine)

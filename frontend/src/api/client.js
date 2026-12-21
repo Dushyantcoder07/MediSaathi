@@ -41,8 +41,13 @@ async function readJson(response) {
 export async function apiRequest(path, { method = "GET", body, headers, signal } = {}) {
   const init = { method, signal, headers: { Accept: "application/json", ...headers } };
   if (body !== undefined) {
-    init.headers["Content-Type"] = "application/json";
-    init.body = JSON.stringify(body);
+    if (typeof FormData !== "undefined" && body instanceof FormData) {
+      // The browser sets the multipart boundary; never set Content-Type by hand.
+      init.body = body;
+    } else {
+      init.headers["Content-Type"] = "application/json";
+      init.body = JSON.stringify(body);
+    }
   }
 
   let response;
@@ -75,6 +80,8 @@ export async function apiRequest(path, { method = "GET", body, headers, signal }
   }
 
   if (data === null) {
+    const contentType = response.headers.get("content-type") || "";
+    if (contentType.includes("application/json")) return null; // a valid JSON null
     throw new ApiError("unexpected_response", "The service gave an unexpected answer. Please try again.", {
       status: response.status,
     });

@@ -92,6 +92,9 @@ def link_medicine(
     if medicine.id is None:
         session.flush()
 
+    has_confirmed_non_kb = any(
+        row.provenance not in (None, KB_PROVENANCE) for row in medicine.ingredients
+    )
     for row in list(medicine.ingredients):
         if row.provenance == KB_PROVENANCE:
             session.delete(row)
@@ -100,7 +103,7 @@ def link_medicine(
     kb_record = next(
         (candidate for candidate in index.medicines if candidate.id == kb_medicine_id), None
     )
-    if kb_record is not None:
+    if kb_record is not None and not has_confirmed_non_kb:
         for ingredient in kb_record.ingredients:
             session.add(
                 MedicineIngredient(
