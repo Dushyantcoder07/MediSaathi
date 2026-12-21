@@ -1,0 +1,96 @@
+{
+  "_note": "Entirely fictional demonstration data. No real patient, doctor, or clinic.",
+  "profile": {
+    "name": "Kamla Devi (demo)",
+    "age": 72,
+    "weight_kg": 58,
+    "preferred_language": "hi",
+    "interface_language": "hi",
+    "instruction_language": "hi",
+    "allergies": ["Penicillin"],
+    "conditions": ["Chronic kidney disease"],
+    "wake_time": "06:30",
+    "breakfast_time": "08:00",
+    "lunch_time": "13:00",
+    "dinner_time": "20:00",
+    "sleep_time": "22:00"
+  },
+  "prescriptions": [
+    {
+      "sample_file": "demo_rx_dr_sharma.png",
+      "doctor": "Dr. A. Sharma (fictional)",
+      "ocr_text": "Dr. A. Sharma (fictional) - Demo Clinic\nPatient: Kamla Devi (demo)  Age 72\n1. Panadol 500 mg  1 tab  TDS  after food  x 5 days\n2. Coumadin 5 mg  1 tab  0-0-1  after food  continue\n3. Synthroid 50 mcg  1 tab  1-0-0  empty stomach  continue",
+      "items": [
+        {
+          "scenario": "duplicate ingredient (with Tylenol Extra Strength)",
+          "fields": {
+            "medicine_name": "Panadol", "strength": "500 mg", "dose_quantity": "1 tab",
+            "frequency": "TDS", "meal_relation_text": "after food", "duration": "5 days",
+            "doctor_name": "Dr. A. Sharma (fictional)"
+          },
+          "snippet": "Panadol 500 mg  1 tab  TDS  after food  x 5 days"
+        },
+        {
+          "scenario": "narrow therapeutic window and interaction (with Nuromol)",
+          "fields": {
+            "medicine_name": "Coumadin", "strength": "5 mg", "dose_quantity": "1 tab",
+            "frequency": "0-0-1", "meal_relation_text": "after food", "duration": "continue",
+            "doctor_name": "Dr. A. Sharma (fictional)"
+          },
+          "snippet": "Coumadin 5 mg  1 tab  0-0-1  after food  continue"
+        },
+        {
+          "scenario": "schedule conflict: separation rule with Tums",
+          "fields": {
+            "medicine_name": "Synthroid", "strength": "50 mcg", "dose_quantity": "1 tab",
+            "frequency": "1-0-0", "meal_relation_text": "empty stomach", "duration": "continue",
+            "doctor_name": "Dr. A. Sharma (fictional)"
+          },
+          "snippet": "Synthroid 50 mcg  1 tab  1-0-0  empty stomach  continue"
+        }
+      ]
+    },
+    {
+      "sample_file": "demo_rx_dr_verma.png",
+      "doctor": "Dr. R. Verma (fictional)",
+      "ocr_text": "Dr. R. Verma (fictional) - Demo Hospital\nPatient: Kamla Devi (demo)\n1. Tylenol Extra Strength (McNeil)  1-0-1\n2. Nuromol  1 tab  BD  after food  x 3 days\n3. Tums  1 tab  1-0-0  with food  x 30 days\n4. Digene syrup  as directed",
+      "items": [
+        {
+          "scenario": "only name, manufacturer, and timing; duplicate paracetamol with Panadol",
+          "fields": {
+            "medicine_name": "Tylenol Extra Strength", "manufacturer": "McNeil",
+            "frequency": "1-0-1", "doctor_name": "Dr. R. Verma (fictional)"
+          },
+          "snippet": "Tylenol Extra Strength (McNeil)  1-0-1"
+        },
+        {
+          "scenario": "interaction with Coumadin; condition caution (kidney disease)",
+          "fields": {
+            "medicine_name": "Nuromol", "dose_quantity": "1 tab", "frequency": "BD",
+            "meal_relation_text": "after food", "duration": "3 days",
+            "doctor_name": "Dr. R. Verma (fictional)"
+          },
+          "snippet": "Nuromol  1 tab  BD  after food  x 3 days"
+        },
+        {
+          "scenario": "schedule conflict: separation rule with Synthroid",
+          "fields": {
+            "medicine_name": "Tums", "dose_quantity": "1 tab", "frequency": "1-0-0",
+            "meal_relation_text": "with food", "duration": "30 days",
+            "doctor_name": "Dr. R. Verma (fictional)"
+          },
+          "snippet": "Tums  1 tab  1-0-0  with food  x 30 days"
+        },
+        {
+          "scenario": "ambiguous: frequency 'as directed' needs the User to check",
+          "fields": {
+            "medicine_name": "Digene syrup", "frequency": "as directed",
+            "doctor_name": "Dr. R. Verma (fictional)"
+          },
+          "uncertain": ["frequency"],
+          "snippet": "Digene syrup  as directed"
+        }
+      ]
+    }
+  ]
+}

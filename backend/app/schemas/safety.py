@@ -36,6 +36,12 @@ class FindingRead(BaseModel):
     state: Literal["open", "reviewed"] = "open"
     reviewed_at: datetime | None = None
     review_note: str | None = None
+    # Display text in the requested language, filled by the Vernacular Assistant.
+    title: str | None = None
+    label: str | None = None
+    verification_notice: str | None = None
+    explanation_text: str | None = None
+    explanation_notice: str | None = None
 
 
 class CoverageRead(BaseModel):

@@ -26,6 +26,9 @@ class DoseEntryRead(BaseModel):
     basis: Basis
     assumed: bool = False
     dose_text: str | None = None
+    # Display text in the requested language, filled by the Vernacular Assistant.
+    slot_label: str | None = None
+    meal_relation_label: str | None = None
 
 
 class ConflictRead(BaseModel):
@@ -41,6 +44,8 @@ class ConflictRead(BaseModel):
     state: Literal["open", "reviewed"] = "open"
     reviewed_at: datetime | None = None
     review_note: str | None = None
+    title: str | None = None
+    verification_notice: str | None = None
 
 
 class UnscheduledRead(BaseModel):
@@ -50,12 +55,14 @@ class UnscheduledRead(BaseModel):
     medicine_name: str | None = None
     reason_key: str
     params: dict[str, Any] = Field(default_factory=dict)
+    reason_text: str | None = None
 
 
 class AssumptionRead(BaseModel):
     message_key: str
     medicine_id: int | None = None
     params: dict[str, Any] = Field(default_factory=dict)
+    text: str | None = None
 
 
 class ScheduleRead(BaseModel):
@@ -68,3 +75,4 @@ class ScheduleRead(BaseModel):
     unscheduled: list[UnscheduledRead] = Field(default_factory=list)
     as_needed: list[int] = Field(default_factory=list)  # medicine IDs: "only when needed"
     assumptions: list[AssumptionRead] = Field(default_factory=list)
+    banner: str | None = None  # "proposal, not yet verified" text while status is proposed

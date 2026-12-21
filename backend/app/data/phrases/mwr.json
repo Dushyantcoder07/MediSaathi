@@ -1,0 +1,7 @@
+{
+  "_note": "Marwari entries are drafts. Every entry stays reviewed: false until a native speaker checks it. Missing keys fall back to Hindi with a notice.",
+  "meal.Before_Food": {"text": "जीमण सूं पैलां", "reviewed": false},
+  "meal.After_Food": {"text": "जीमण रै पछै", "reviewed": false},
+  "meal.With_Food": {"text": "जीमण रै साथै", "reviewed": false},
+  "meal.At_Bedtime": {"text": "सोवण सूं पैलां", "reviewed": false}
+}

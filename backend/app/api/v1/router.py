@@ -3,7 +3,11 @@
 from fastapi import APIRouter
 
 from app.api.v1 import (
+    dashboard,
+    demo,
+    doses,
     health,
+    instructions,
     items,
     knowledge,
     lookup,
@@ -12,6 +16,8 @@ from app.api.v1 import (
     prescription_pages,
     prescriptions,
     profiles,
+    safety,
+    schedule,
 )
 
 router = APIRouter()
@@ -24,3 +30,9 @@ router.include_router(items.router)
 router.include_router(lookup.router)
 router.include_router(pack_scans.router)
 router.include_router(medicines.router)
+router.include_router(safety.router)
+router.include_router(schedule.router)
+router.include_router(doses.router)
+router.include_router(instructions.router)
+router.include_router(dashboard.router)
+router.include_router(demo.router)
