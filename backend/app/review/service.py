@@ -71,8 +71,15 @@ def _after_medicine_change(session: Session, profile_id: int) -> None:
 def cancel_future_pending(
     session: Session, medicine_id: int, now: datetime | None = None
 ) -> None:
-    """Cancel future Pending dose events; history and past events are retained."""
-    now = now or datetime.now()
+    """Cancel future Pending dose events; history and past events are retained.
+
+    Event times are local wall-clock times in APP_TIMEZONE, so ``now`` is too (not the
+    machine's own time zone)."""
+    if now is None:
+        from app.config import Settings
+        from app.reminders.events import local_now
+
+        now = local_now(Settings.from_env().app_timezone)
     session.execute(
         delete(DoseEvent).where(
             DoseEvent.medicine_id == medicine_id,

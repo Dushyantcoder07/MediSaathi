@@ -427,7 +427,11 @@ ORM_BACKED = [
     (MedicineRead, ConfirmedMedicine, set()),
     (MedicineIngredientRead, MedicineIngredient, set()),
     (DoseEventRead, DoseEvent, {"medicine_name", "dose_text", "meal_relation", "missed_guidance_key"}),
-    (DoseEntryRead, DoseEntry, {"medicine_name", "strength", "meal_relation"}),
+    (
+        DoseEntryRead,
+        DoseEntry,
+        {"medicine_name", "strength", "meal_relation", "slot_label", "meal_relation_label"},
+    ),
 ]
 
 
