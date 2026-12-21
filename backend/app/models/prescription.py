@@ -83,3 +83,5 @@ class EnrichmentSuggestion(Base):
     retrieved_at: Mapped[datetime | None] = mapped_column(DateTime)
     match_score: Mapped[float | None] = mapped_column(Float)
     state: Mapped[str] = mapped_column(String(20), default="suggested")
+    # All source URLs when equal suggestions from several pages are merged.
+    sources: Mapped[list] = mapped_column(JSON, default=list)

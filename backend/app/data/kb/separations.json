@@ -1,0 +1,11 @@
+[
+  {
+    "id": "rule-sep-001",
+    "a_ref": "ING-0004",
+    "b_ref": "ING-0005",
+    "min_gap_minutes": 240,
+    "explanation_en": "Calcium can reduce levothyroxine absorption. Keep levothyroxine and calcium products at least 4 hours apart.",
+    "source": "Synthroid prescribing information, DailyMed (https://dailymed.nlm.nih.gov/)",
+    "review_status": "demonstration_unreviewed"
+  }
+]

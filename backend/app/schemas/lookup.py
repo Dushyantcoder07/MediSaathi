@@ -40,6 +40,7 @@ class EnrichmentSuggestionRead(BaseModel):
     retrieved_at: datetime | None = None
     match_score: float | None = None
     state: str = "suggested"
+    sources: list[str] = Field(default_factory=list)
 
 
 class LookupResponse(BaseModel):

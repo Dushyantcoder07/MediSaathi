@@ -1,0 +1,13 @@
+[
+  {
+    "id": "rule-cond-001",
+    "a_kind": "ingredient",
+    "a_ref": "ING-0002",
+    "condition_terms": ["kidney disease", "renal impairment", "chronic kidney disease"],
+    "severity": "caution",
+    "explanation_en": "Ibuprofen can affect the kidneys. A doctor or pharmacist should review it when kidney disease is recorded.",
+    "explanation_hi": null,
+    "source": "NHS, Ibuprofen – who can and cannot take it (https://www.nhs.uk/medicines/ibuprofen-for-adults/who-can-and-cannot-take-ibuprofen/)",
+    "review_status": "demonstration_unreviewed"
+  }
+]

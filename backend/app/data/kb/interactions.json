@@ -1,0 +1,15 @@
+[
+  {
+    "id": "rule-int-001",
+    "a_kind": "ingredient",
+    "a_ref": "ING-0003",
+    "b_kind": "ingredient",
+    "b_ref": "ING-0002",
+    "severity": "high",
+    "source_severity_label": "major",
+    "explanation_en": "Ibuprofen taken with warfarin can increase the risk of bleeding. A doctor or pharmacist should review the combination before it is used.",
+    "explanation_hi": null,
+    "source": "NHS, Warfarin – interactions (https://www.nhs.uk/medicines/warfarin/interactions/)",
+    "review_status": "demonstration_unreviewed"
+  }
+]

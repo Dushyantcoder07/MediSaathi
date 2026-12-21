@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "brand_name": "Panadol",
+    "manufacturer": "Haleon",
+    "generic_name": "paracetamol",
+    "dosage_form": "tablet",
+    "therapeutic_class": "Analgesic",
+    "indication_text": "Mild to moderate pain and fever.",
+    "indication_source": "NHS, Paracetamol for adults (https://www.nhs.uk/medicines/paracetamol-for-adults/)",
+    "warnings": [],
+    "ingredients": [
+      {
+        "ingredient_id": "ING-0001",
+        "strength_value": "500",
+        "strength_unit": "mg",
+        "strength_basis": "per_unit"
+      }
+    ],
+    "source": "Haleon, Panadol product information: paracetamol 500 mg tablets",
+    "review_status": "demonstration_unreviewed"
+  },
+  {
+    "id": 2,
+    "brand_name": "Tylenol Extra Strength",
+    "manufacturer": "McNeil",
+    "generic_name": "acetaminophen",
+    "dosage_form": "tablet",
+    "therapeutic_class": "Analgesic",
+    "indication_text": "Pain relief and fever reduction.",
+    "indication_source": "DailyMed, TYLENOL Extra Strength label (https://dailymed.nlm.nih.gov/)",
+    "warnings": [],
+    "ingredients": [
+      {
+        "ingredient_id": "ING-0001",
+        "strength_value": "500",
+        "strength_unit": "mg",
+        "strength_basis": "per_unit"
+      }
+    ],
+    "source": "DailyMed, TYLENOL Extra Strength (acetaminophen) 500 mg tablets label",
+    "review_status": "demonstration_unreviewed"
+  },
+  {
+    "id": 3,
+    "brand_name": "Nuromol",
+    "manufacturer": "Reckitt Benckiser",
+    "generic_name": "ibuprofen + paracetamol",
+    "dosage_form": "tablet",
+    "therapeutic_class": "Analgesic combination",
+    "indication_text": "Short-term relief of mild to moderate pain.",
+    "indication_source": "Reckitt, Nuromol product information",
+    "warnings": [],
+    "ingredients": [
+      {
+        "ingredient_id": "ING-0002",
+        "strength_value": "200",
+        "strength_unit": "mg",
+        "strength_basis": "per_unit"
+      },
+      {
+        "ingredient_id": "ING-0001",
+        "strength_value": "500",
+        "strength_unit": "mg",
+        "strength_basis": "per_unit"
+      }
+    ],
+    "source": "Reckitt, Nuromol product information: ibuprofen 200 mg and paracetamol 500 mg tablets",
+    "review_status": "demonstration_unreviewed"
+  },
+  {
+    "id": 4,
+    "brand_name": "Coumadin",
+    "manufacturer": "Bristol-Myers Squibb",
+    "generic_name": "warfarin sodium",
+    "dosage_form": "tablet",
+    "therapeutic_class": "Anticoagulant",
+    "indication_text": null,
+    "indication_source": null,
+    "warnings": [],
+    "ingredients": [
+      {
+        "ingredient_id": "ING-0003",
+        "strength_value": "5",
+        "strength_unit": "mg",
+        "strength_basis": "per_unit"
+      }
+    ],
+    "source": "DailyMed, COUMADIN (warfarin sodium) 5 mg tablets label",
+    "review_status": "demonstration_unreviewed"
+  },
+  {
+    "id": 5,
+    "brand_name": "Synthroid",
+    "manufacturer": "AbbVie",
+    "generic_name": "levothyroxine sodium",
+    "dosage_form": "tablet",
+    "therapeutic_class": "Thyroid hormone",
+    "indication_text": null,
+    "indication_source": null,
+    "warnings": [],
+    "ingredients": [
+      {
+        "ingredient_id": "ING-0004",
+        "strength_value": "50",
+        "strength_unit": "mcg",
+        "strength_basis": "per_unit"
+      }
+    ],
+    "source": "DailyMed, SYNTHROID (levothyroxine sodium) 50 mcg tablets label",
+    "review_status": "demonstration_unreviewed"
+  },
+  {
+    "id": 6,
+    "brand_name": "Tums",
+    "manufacturer": "Haleon",
+    "generic_name": "calcium carbonate",
+    "dosage_form": "tablet",
+    "therapeutic_class": "Antacid",
+    "indication_text": null,
+    "indication_source": null,
+    "warnings": [],
+    "ingredients": [
+      {
+        "ingredient_id": "ING-0005",
+        "strength_value": "500",
+        "strength_unit": "mg",
+        "strength_basis": "per_unit"
+      }
+    ],
+    "source": "DailyMed, TUMS (calcium carbonate) 500 mg tablets label",
+    "review_status": "demonstration_unreviewed"
+  }
+]
