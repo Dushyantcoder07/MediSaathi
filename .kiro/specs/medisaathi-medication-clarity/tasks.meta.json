@@ -1,0 +1,518 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the backend project files and application shell": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862736594
+      },
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862803628
+      },
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797863949491
+      }
+    ],
+    "1.2 Create the frontend project files": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862738235
+      },
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862809455
+      },
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797863950553
+      }
+    ],
+    "2.1 Implement the `app/regimen` package": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862740875
+      },
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797863980953
+      },
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797864758446
+      }
+    ],
+    "2.3 Define the frozen data classes for the pure cores": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862741453
+      },
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797863988629
+      },
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797864760124
+      }
+    ],
+    "3.1 Implement the application ORM models": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862744366
+      },
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797863995013
+      },
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797864761750
+      }
+    ],
+    "3.2 Implement the knowledge base ORM models": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862744631
+      },
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797865382501
+      },
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797866240316
+      }
+    ],
+    "3.3 Implement the Pydantic schemas": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862744995
+      },
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797865389431
+      },
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797866241883
+      }
+    ],
+    "4.1 Implement seed file models and the loader": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862746118
+      }
+    ],
+    "4.2 Author the demonstration dataset files in `app/data/kb/`": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862746306
+      }
+    ],
+    "4.3 Implement the knowledge base endpoints": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862746450
+      }
+    ],
+    "5.1 Implement name normalisation, matching, and canonicalisation": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862746610
+      }
+    ],
+    "6.1 Implement profile validation, service, and routes": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862746774
+      }
+    ],
+    "7. Checkpoint - core, knowledge base, resolver, and profiles": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862746969
+      }
+    ],
+    "8.1 Implement the upload service and routes": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862747097
+      }
+    ],
+    "8.2 Implement the OCR engine": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862747303
+      },
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797865400447
+      },
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797866246437
+      }
+    ],
+    "9.1 Implement `app/llm_gateway`": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862747483
+      },
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797865412228
+      },
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797866246897
+      }
+    ],
+    "9.2 Implement `app/search_gateway`": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862747808
+      },
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797865420339
+      },
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797866247649
+      }
+    ],
+    "9.3 Implement the health endpoint and startup checks": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862748118
+      }
+    ],
+    "10.1 Implement the extraction module": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862748481
+      }
+    ],
+    "10.2 Implement the prescription processing pipeline and status routes": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862748899
+      }
+    ],
+    "11.1 Implement item editing, acceptance, and medicine routes": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862749677
+      }
+    ],
+    "12.1 Implement knowledge base suggestions and applying a suggestion": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862750005
+      }
+    ],
+    "12.2 Implement the web lookup": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862750241
+      }
+    ],
+    "12.3 Implement pack scan upload, extraction, and apply": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862750549
+      }
+    ],
+    "13. Checkpoint - ingestion and enrichment flow": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862752030
+      }
+    ],
+    "14.1 Implement exposure calculation and duplicate detection": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862752231
+      }
+    ],
+    "14.2 Implement interaction, dose-limit, monitoring, allergy, and condition checks": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862752417
+      }
+    ],
+    "14.3 Implement information-quality checks and coverage": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862752576
+      }
+    ],
+    "14.4 Implement the analysis entry point and finding model": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862752827
+      }
+    ],
+    "14.5 Implement the safety service, routes, and recompute triggers": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862753377
+      }
+    ],
+    "15. Checkpoint - safety engine": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862753666
+      }
+    ],
+    "16.1 Implement the time model, defaults, and slot mapping": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862753967
+      }
+    ],
+    "16.2 Implement schedule proposal": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862754852
+      }
+    ],
+    "16.3 Implement conflict detection": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862755217
+      }
+    ],
+    "16.4 Implement the schedule service and routes": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862755584
+      }
+    ],
+    "17.1 Implement the reminder service and routes": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862756132
+      }
+    ],
+    "18.1 Write the phrase files": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862756716
+      }
+    ],
+    "18.2 Implement rendering, translation, and routes": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862756923
+      }
+    ],
+    "19.1 Implement the dashboard service and route": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862757119
+      }
+    ],
+    "19.2 Create the demo data and the demo loader": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862757333
+      }
+    ],
+    "20. Checkpoint - backend complete": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862757725
+      }
+    ],
+    "21.1 Implement routing, layout, and shared components": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862758082
+      }
+    ],
+    "21.2 Implement i18n and language settings": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862758348
+      }
+    ],
+    "21.3 Implement the indicator components": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862758548
+      }
+    ],
+    "22.1 Implement the Landing and Patient Profile pages": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862758763
+      }
+    ],
+    "22.2 Implement the Prescription Upload page": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862759058
+      }
+    ],
+    "22.3 Implement the Extracted Medicines Review page": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862759256
+      }
+    ],
+    "23.1 Implement the Medicine Safety Analysis page": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862759590
+      }
+    ],
+    "23.2 Implement the Daily Schedule page": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862759764
+      }
+    ],
+    "23.3 Implement reminders and dose actions": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862760025
+      }
+    ],
+    "23.4 Implement the Medicine History page": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862760302
+      }
+    ],
+    "23.5 Implement the Dashboard page": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862760474
+      }
+    ],
+    "24. Checkpoint - frontend complete": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862760661
+      }
+    ],
+    "25.1 Write backend integration tests": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862760952
+      }
+    ],
+    "25.4 Write the documentation": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862761489
+      }
+    ],
+    "26. Final checkpoint": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797862761675
+      }
+    ],
+    "1. Set up project tooling and configuration": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797863951904
+      }
+    ],
+    "2. Build the regimen parser and shared core data classes": [
+      {
+        "executionId": "92ae78d6-deb9-471a-ae46-96c0350bf2e5",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797864760532
+      }
+    ],
+    "3. Create database models and schemas": [
+      {
+        "executionId": "0f63f33b-0ac3-48e5-a1f2-f262804fb4ea",
+        "chatSessionId": "sess_d3b8b15b-bd1f-4efb-ba85-5fb4682c026b",
+        "timestamp": 1797866242227
+      }
+    ]
+  }
+}
