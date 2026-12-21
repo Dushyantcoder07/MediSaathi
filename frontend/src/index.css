@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* 18 px root size: every rem-based size scales from it. */
+  html {
+    font-size: 18px;
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink;
+  }
+}
