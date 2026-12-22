@@ -74,8 +74,7 @@ def fill(template: str, params: Mapping[str, Any] | None) -> str:
 
 
 def render_phrase(key: str, language: str, params: Mapping[str, Any] | None = None) -> Rendered:
-    """Render ``key`` in ``language``. Never raises; never returns a raw key when English
-    has the phrase."""
+    """Render ``key`` in ``language``. Never raises and never returns a raw key."""
     lang = language if language in LANGUAGES else "en"
     requested = lang
     while lang is not None:
@@ -84,7 +83,7 @@ def render_phrase(key: str, language: str, params: Mapping[str, Any] | None = No
             text, reviewed = entry
             return Rendered(fill(text, params), lang, lang != requested, reviewed)
         lang = _FALLBACK[lang]
-    return Rendered(key, "en", True)
+    return Rendered("", "en", True)
 
 
 def digit_runs(text: str) -> list[str]:

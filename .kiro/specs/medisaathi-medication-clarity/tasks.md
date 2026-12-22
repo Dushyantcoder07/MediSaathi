@@ -46,25 +46,25 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - Request and response schemas for every endpoint group, the `FieldValue` model (value, provenance, original value, uncertain, confirmed, snippet, source URL, retrieval date), the LLM output schemas for prescription items, pack scans, and web product details, and the unified error body
     - _Requirements: 4.2, 4.3, 5.3, 9.3, 29.2_
 
-- [ ] 4. Implement the Medicine Knowledge Base
-  - [~] 4.1 Implement seed file models and the loader
+- [x] 4. Implement the Medicine Knowledge Base
+  - [x] 4.1 Implement seed file models and the loader
     - Validate each record with Pydantic, require a source and review status, skip invalid records and log their IDs only, make loading idempotent, seed when the tables are empty at startup, and add a reload command
     - Store the dataset name, version, and `Dataset_Label` ("… – demonstration data")
     - _Requirements: 6.3, 6.7, 6.8, 6.9, 6.10_
-  - [~] 4.2 Author the demonstration dataset files in `app/data/kb/`
+  - [x] 4.2 Author the demonstration dataset files in `app/data/kb/`
     - Write `dataset.json`, `ingredients.json` (with synonyms and classes), `medicines.json`, `interactions.json`, `dose_limits.json`, `monitoring.json`, `condition_cautions.json`, `separations.json`
     - Include only facts that can be traced to a cited public source; leave a field empty rather than guess. Set `review_status` to `demonstration_unreviewed`
     - Cover the demo scenarios: two brands sharing one ingredient, one combination medicine, one documented interaction, one narrow-therapeutic-window ingredient with monitoring keywords, one dose limit with age bands, one separation rule, one condition caution, and at least one medicine with a sourced indication
     - _Requirements: 6.2, 6.3, 6.4, 6.5, 6.6, 28.3_
-  - [~] 4.3 Implement the knowledge base endpoints
+  - [x] 4.3 Implement the knowledge base endpoints
     - `GET /kb/meta` (dataset label and version) and `GET /kb/medicines?q=` (search by name for autocomplete)
     - _Requirements: 6.10, 28.4_
   - [ ]\* 4.4 Write property test for seed validation and idempotence
     - **Property 7: Knowledge base seed validation and idempotence**
     - **Validates: Requirements 6.3, 6.8, 6.9**
 
-- [ ] 5. Implement the Resolver
-  - [~] 5.1 Implement name normalisation, matching, and canonicalisation
+- [x] 5. Implement the Resolver
+  - [x] 5.1 Implement name normalisation, matching, and canonicalisation
     - `normalize_name`, `match_medicine` (exact match auto-link, fuzzy candidates with score at least 70 and never auto-linked), `canonicalize_ingredient` (synonym map, unmapped kept as written)
     - Service to link a medicine to a knowledge base record, fill `medicine_ingredient` rows with provenance, and endpoints `GET /medicines/{id}/candidates` and `POST /medicines/{id}/link`
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.6, 7.7, 7.8, 7.9_
@@ -75,8 +75,8 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - **Property 9: Ingredient canonicalisation**
     - **Validates: Requirements 7.8, 7.9**
 
-- [ ] 6. Implement patient profiles
-  - [~] 6.1 Implement profile validation, service, and routes
+- [x] 6. Implement patient profiles
+  - [x] 6.1 Implement profile validation, service, and routes
     - Pure `validate_profile` using minutes after wake-up (sleep after midnight works), field-level plain-language errors, create, read, list, update, delete with stored-file cleanup, and consent endpoints for AI and web lookup
     - After updates to safety-relevant or schedule-relevant fields, call the safety recompute and mark an Accepted schedule Outdated (wired in tasks 14.5 and 16.4)
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 8.4, 26.6, 27.7, 27.10_
@@ -84,11 +84,11 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - **Property 1: Profile validation and persistence**
     - **Validates: Requirements 1.2, 1.3, 1.4, 1.5**
 
-- [~] 7. Checkpoint - core, knowledge base, resolver, and profiles
+- [x] 7. Checkpoint - core, knowledge base, resolver, and profiles
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. Implement upload and OCR
-  - [~] 8.1 Implement the upload service and routes
+- [x] 8. Implement upload and OCR
+  - [x] 8.1 Implement the upload service and routes
     - Content-signature detection, 10 MB limit, 10 files per request, 10-page PDF limit, per-file accepted or rejected results with plain reasons, random-name storage in a private folder, manual prescription creation, delete, and retry endpoints
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.8, 27.8_
   - [x] 8.2 Implement the OCR engine
@@ -101,7 +101,7 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - Exactly 10 MB and one byte over, exactly 10 pages and 11 pages, corrupted file with a valid signature, and OCR engine missing
     - _Requirements: 2.4, 2.5, 2.6, 3.6_
 
-- [ ] 9. Implement the LLM Gateway and Search Gateway
+- [x] 9. Implement the LLM Gateway and Search Gateway
   - [x] 9.1 Implement `app/llm_gateway`
     - Types, `LLMProvider` interface, registry, presets (`openai`, `groq`, `gemini`, `openai_compatible`) with default base URLs and declared capabilities, the OpenAI-compatible HTTP adapter, `choose_json_mode`, `extract_json`, single downgrade on a 400 about `response_format`, error mapping (`LLMNotConfigured`, `LLMAuthError`, `LLMRateLimited`, `LLMUnavailable`, `LLMInvalidJson`), and `get_gateway()` reading provider-specific environment variables
     - Log only purpose, provider, model, status, latency, and token counts; never prompts or responses
@@ -110,7 +110,7 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
   - [x] 9.2 Implement `app/search_gateway`
     - Types, `SearchProvider` interface, registry, and the Tavily adapter that passes `include_domains` and returns text content per hit; map timeouts and errors to a single unavailable error
     - _Requirements: 8.3, 8.6, 8.16, 29.8_
-  - [~] 9.3 Implement the health endpoint and startup checks
+  - [x] 9.3 Implement the health endpoint and startup checks
     - Report OCR availability and languages, LLM configured, active provider and model, registered providers, web lookup configured, search provider, knowledge base loaded, and dataset label, without returning keys
     - At startup, log the registered provider names when `LLM_PROVIDER` is not registered and continue to start
     - _Requirements: 29.7, 29.10_
@@ -124,12 +124,12 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - One parametrised suite over `openai`, `groq`, `gemini`, and `openai_compatible` using `httpx.MockTransport` for request shape, response parsing, and error mapping; a test that switches `LLM_PROVIDER` and runs the caller flows unchanged; a test for an unregistered provider name
     - _Requirements: 29.9, 29.10_
 
-- [ ] 10. Implement AI extraction
-  - [~] 10.1 Implement the extraction module
+- [x] 10. Implement AI extraction
+  - [x] 10.1 Implement the extraction module
     - Prompts that treat OCR text as data, JSON schemas, the shared grounding function (normalised approximate matching with threshold 80), uncertainty marking from grounding, confidence below 0.6, and missing snippets, regimen post-processing through `app/regimen`, and a single retry on schema error or invalid JSON
     - Send only OCR text to the gateway; never profile fields
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 27.4_
-  - [~] 10.2 Implement the prescription processing pipeline and status routes
+  - [x] 10.2 Implement the prescription processing pipeline and status routes
     - Background task: OCR, short-text gate (fewer than 10 characters goes to manual entry), extraction, item creation, status updates (`uploaded`, `reading_text`, `extracting`, `needs_review`, `needs_manual_entry`, `failed`), 60-second timeouts, duplicate-submission protection, and plain error mapping
     - _Requirements: 2.7, 3.5, 4.10, 26.4, 26.5_
   - [ ]\* 10.3 Write property test for pipeline gating
@@ -142,8 +142,8 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - Retry once then fail, retry once then succeed, LLM not configured, 60-second timeout with a slow fake engine
     - _Requirements: 4.4, 4.10, 26.5_
 
-- [ ] 11. Implement review and confirmed medicines
-  - [~] 11.1 Implement item editing, acceptance, and medicine routes
+- [x] 11. Implement review and confirmed medicines
+  - [x] 11.1 Implement item editing, acceptance, and medicine routes
     - `PATCH /items/{id}` (edit or confirm a field, keep the original value), add and delete items, pure `can_accept`, `POST /items/{id}/accept` creating a Confirmed_Medicine with parsed regimen and resolver output, `PATCH /medicines/{id}` (monitoring note, active flag, regimen fields), medicine list and delete
     - Cancel future Pending dose events when a medicine becomes inactive or is deleted
     - _Requirements: 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 13.3, 23.5_
@@ -151,15 +151,15 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - **Property 5: Review edits and acceptance gating**
     - **Validates: Requirements 5.3, 5.5, 5.6**
 
-- [ ] 12. Implement product detail enrichment
-  - [~] 12.1 Implement knowledge base suggestions and applying a suggestion
+- [x] 12. Implement product detail enrichment
+  - [x] 12.1 Implement knowledge base suggestions and applying a suggestion
     - Knowledge base search by name, manufacturer, and dosage form with scoring, `POST /items/{id}/lookup`, `POST /items/{id}/suggestions/{sid}/apply` writing Product_Details with provenance and keeping the item in review, store prescription-stated strength and ingredient in `rx_stated`
     - _Requirements: 8.1, 8.2, 8.11, 8.12, 8.13, 8.14, 8.15_
-  - [~] 12.2 Implement the web lookup
+  - [x] 12.2 Implement the web lookup
     - `build_search_query` (name, manufacturer, form only), lookup cache with TTL, `trusted_sources.json` starter list with tiers, domain filtering after the response, LLM product-detail extraction through the gateway with grounding, scoring and merging of equal suggestions, consent check, `POST /items/{id}/lookup/web`, and `LookupUnavailable` handling
     - Never write to knowledge base tables and never return regimen fields
     - _Requirements: 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.16, 27.6_
-  - [~] 12.3 Implement pack scan upload, extraction, and apply
+  - [x] 12.3 Implement pack scan upload, extraction, and apply
     - Pack image upload (JPEG and PNG, same limits), OCR and pack-schema extraction through the gateway, name similarity check with `confirm_mismatch`, `POST /pack-scans/{id}/apply` with per-value confirmation and provenance `Pack_Scan`, `pack_unreadable` handling
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.7, 9.8, 9.9_
   - [ ]\* 12.4 Write property test for trusted domain restriction
@@ -172,10 +172,10 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - **Property 13: Pack mismatch confirmation**
     - **Validates: Requirements 9.7**
 
-- [~] 13. Checkpoint - ingestion and enrichment flow
+- [x] 13. Checkpoint - ingestion and enrichment flow
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 14. Implement the Safety Engine
+- [x] 14. Implement the Safety Engine
   - [x] 14.1 Implement exposure calculation and duplicate detection
     - Unit normalisation (mcg, mg, g; per-unit and per-ml strength bases), `Decimal` sums, not-calculated results with reason codes, duplicate groups by canonical ingredient or normalised text for unmapped names
     - _Requirements: 7.7, 10.1, 10.2, 10.3, 10.4, 10.6, 10.8_
@@ -229,7 +229,7 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
 - [x] 15. Checkpoint - safety engine
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 16. Implement the Scheduler
+- [x] 16. Implement the Scheduler
   - [x] 16.1 Implement the time model, defaults, and slot mapping
     - Minutes relative to wake-up, `SchedulerConfig` defaults (offsets, tolerance, windows), slot windows, meal-anchored slot rules including lunch in Afternoon
     - _Requirements: 19.2, 19.4, 21.1, 21.4_
@@ -261,7 +261,7 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - **Property 6: Inactive medicines are ignored**
     - **Validates: Requirements 5.8**
 
-- [ ] 17. Implement reminders, dose tracking, and history
+- [x] 17. Implement reminders, dose tracking, and history
   - [x] 17.1 Implement the reminder service and routes
     - Event creation (unique per entry and date, today only after the acceptance moment, rolling extension on app open, duration from start date), `sync` for Missed status, `set_status` with undo rules and the change log, due list, `GET /profiles/{pid}/doses` with filters and day grouping and counts, retention after deactivation
     - _Requirements: 22.1, 22.2, 22.4, 22.5, 22.6, 22.9, 22.10, 23.1, 23.2, 23.3, 23.4, 23.5_
@@ -275,7 +275,7 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - **Property 37: History grouping, filtering, and counts**
     - **Validates: Requirements 23.2, 23.3, 23.4**
 
-- [ ] 18. Implement the Vernacular Assistant
+- [x] 18. Implement the Vernacular Assistant
   - [x] 18.1 Write the phrase files
     - `en.json`, `hi.json`, and `mwr.json` with keys for meal relations (including the four required Hindi phrases), slots, frequency labels, finding titles, Verification_Notice, missed-dose guidance without any advice to double a dose, general warnings, "if unclear" guidance, and the disclaimer; mark every Marwari entry `reviewed: false`
     - Avoid wording that calls any regimen safe or risk-free
@@ -298,7 +298,7 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - The four Hindi meal phrases, key parity between English and Hindi files, and a scan of all phrase and interface strings for forbidden wording about safety and double doses
     - _Requirements: 15.6, 17.3, 18.1, 22.8_
 
-- [ ] 19. Implement the dashboard and demo data
+- [x] 19. Implement the dashboard and demo data
   - [x] 19.1 Implement the dashboard service and route
     - Counts, indicator splits, Open_Issue count including items awaiting review, `not_checked` status, today's events, next three upcoming Pending events, and 7-day status counts
     - _Requirements: 5.9, 24.1, 24.2, 24.3, 24.4, 24.5, 24.6, 24.8_
@@ -309,17 +309,17 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - **Property 38: Dashboard aggregates**
     - **Validates: Requirements 5.9, 24.1, 24.2, 24.3, 24.5**
 
-- [~] 20. Checkpoint - backend complete
+- [x] 20. Checkpoint - backend complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 21. Build the frontend foundation
-  - [~] 21.1 Implement routing, layout, and shared components
+- [x] 21. Build the frontend foundation
+  - [x] 21.1 Implement routing, layout, and shared components
     - Routes for the nine pages, `RequireProfile` redirect, `ProfileContext`, responsive header with bottom navigation on narrow screens and top navigation on wide screens (text labels on every item), footer with the Medical_Disclaimer, skip link, common components (Button, FormField, Modal, ProgressIndicator, ErrorMessage), and the keyed table that maps backend error codes to plain English and Hindi messages
     - _Requirements: 25.1, 25.2, 25.7, 25.8, 25.9, 25.10, 26.3, 28.5_
-  - [~] 21.2 Implement i18n and language settings
+  - [x] 21.2 Implement i18n and language settings
     - `t()` with Hindi, then English fallback and no raw keys, `en.json` and `hi.json`, `LanguageContext` with separate interface and instruction languages stored per profile, language switcher in the header, `lang` attribute on the document, and the Language Settings page
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 18.6_
-  - [~] 21.3 Implement the indicator components
+  - [x] 21.3 Implement the indicator components
     - `SeverityBadge` for Information, Caution, High priority, and Verification required (distinct icon, colour, and text), and `VerificationNotice`
     - _Requirements: 15.4, 24.7, 25.6, 28.7_
   - [ ]\* 21.4 Write property test for interface text fallback
@@ -329,31 +329,31 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - Axe checks on the layout and indicators, contrast ratio check of the colour token pairs, keyboard focus, and navigation labels
     - _Requirements: 25.2, 25.4, 25.6, 25.8_
 
-- [ ] 22. Build the intake pages
-  - [~] 22.1 Implement the Landing and Patient Profile pages
+- [x] 22. Build the intake pages
+  - [x] 22.1 Implement the Landing and Patient Profile pages
     - Landing with purpose, disclaimer, "Create profile" and "Load demo patient"; profile form with suggested default times, field-level plain error messages, allergies and conditions lists, and profile selection
     - _Requirements: 1.6, 28.1, 28.5_
-  - [~] 22.2 Implement the Prescription Upload page
+  - [x] 22.2 Implement the Prescription Upload page
     - Multi-file drop zone, per-file status list with polling and plain rejection reasons, manual-entry button, retry, AI notice dialog that names the provider from the health endpoint and requires acknowledgement
     - _Requirements: 2.7, 2.8, 26.4, 27.7_
-  - [~] 22.3 Implement the Extracted Medicines Review page
+  - [x] 22.3 Implement the Extracted Medicines Review page
     - Page images and OCR text beside the item editor, structured regimen controls, uncertain-field markers with icon and text, provenance chips with source links, "Find details" suggestion picker (knowledge base, online lookup with its notice, pack scan with side-by-side confirmation and mismatch warning), accept gating with the list of fields needing attention, monitoring note, inactive toggle, and candidate selection for fuzzy matches
     - _Requirements: 3.7, 5.1, 5.2, 5.4, 5.5, 5.6, 8.1, 8.4, 8.11, 8.14, 8.15, 8.16, 9.6, 9.7, 13.3_
 
-- [ ] 23. Build the analysis, schedule, tracking, and overview pages
-  - [~] 23.1 Implement the Medicine Safety Analysis page
+- [x] 23. Build the analysis, schedule, tracking, and overview pages
+  - [x] 23.1 Implement the Medicine Safety Analysis page
     - Open issues first by severity, reviewed issues with date and note, review and reopen actions, Verification_Notice on Caution and High findings, no-findings wording, interaction no-result wording, unchecked allergies, coverage panel, dataset label, and Hindi finding text with the English-explanation notice
     - _Requirements: 10.7, 11.6, 14.3, 15.4, 15.5, 16.3, 16.6, 28.4, 28.5_
-  - [~] 23.2 Implement the Daily Schedule page
+  - [x] 23.2 Implement the Daily Schedule page
     - Propose and accept actions, Proposed banner, conflicts above the timeline with Verification_Required indicator, seven-slot timeline hiding empty slots, dose cards with strength, dose, time, and meal relation, tap for basis and instructions, assumed-time labels, unscheduled and as-needed lists, and the "needs review" banner for an Outdated schedule
     - _Requirements: 19.11, 20.6, 21.1, 21.2, 21.3, 21.5, 21.6, 21.7, 28.5_
-  - [~] 23.3 Implement reminders and dose actions
+  - [x] 23.3 Implement reminders and dose actions
     - `useReminders` hook (sync on load, poll every 30 seconds), in-app banner with `aria-live`, browser notification when permitted, Taken and Skipped buttons, undo, missed-dose guidance in the selected language, and the "works only while open" statement
     - _Requirements: 22.2, 22.3, 22.4, 22.5, 22.7, 22.11_
-  - [~] 23.4 Implement the Medicine History page
+  - [x] 23.4 Implement the Medicine History page
     - Days newest first with Taken, Skipped, Missed, and Pending counts, filters by date range, medicine, and status
     - _Requirements: 23.2, 23.3, 23.4_
-  - [~] 23.5 Implement the Dashboard page
+  - [x] 23.5 Implement the Dashboard page
     - Stat cards, indicator counts, "not yet checked" state, today's list, upcoming list, Recharts 7-day stacked chart, no-profile prompt, and the disclaimer
     - _Requirements: 24.1, 24.2, 24.3, 24.4, 24.5, 24.6, 24.7, 24.8, 24.9, 24.10_
   - [ ]\* 23.6 Write component tests for the main pages
@@ -363,7 +363,7 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
     - Check the main pages at 360 px and 1440 px widths for horizontal scrolling
     - _Requirements: 25.7_
 
-- [~] 24. Checkpoint - frontend complete
+- [x] 24. Checkpoint - frontend complete
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 25. Integrate, protect privacy, and document
