@@ -394,8 +394,18 @@ export function MedicineReview() {
   });
 
   const startWeb = (item) => {
-    if (readStorage("medisaathi.webNoticeAck") === "yes") {
+    const run = async () => {
+      // Consent is stored per profile, so record it even when this browser has
+      // already acknowledged the notice for another profile.
+      try {
+        await recordConsent(profileId, "web");
+      } catch {
+        // acknowledgement is kept in this browser
+      }
       web.mutate(item);
+    };
+    if (readStorage("medisaathi.webNoticeAck") === "yes") {
+      run();
       return;
     }
     setWebNotice(item);

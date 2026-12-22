@@ -6,6 +6,7 @@ knowledge base, and are never applied until the User confirms them.
 
 from __future__ import annotations
 
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -16,7 +17,7 @@ from app.config import Settings
 from app.errors import AppError, ErrorCode
 from app.extraction.service import ExtractionFailed, GroundedProduct, extract_web_product
 from app.knowledge.service import ingredient_names
-from app.llm_gateway import LLMError, get_gateway
+from app.llm_gateway import LLMError, LLMRateLimited, LLMUnavailable, get_gateway
 from app.lookup.core import (
     build_search_query,
     cache_key,
@@ -255,6 +256,37 @@ def _first_snippet(product: GroundedProduct, fallback: str) -> str:
     return fallback[:300]
 
 
+def _extract_web_with_retry(
+    page_text: str,
+    medicine_name: str,
+    gateway,
+    settings: Settings,
+) -> GroundedProduct:
+    """Extract one page, retrying a transient provider failure once.
+
+    A hosted model can return a one-off 5xx or time out. A single retry keeps a flaky
+    page from discarding the other trusted results. Permanent errors still propagate.
+    """
+    try:
+        return extract_web_product(
+            page_text,
+            medicine_name,
+            gateway,
+            settings,
+            timeout_s=min(WEB_TIMEOUT_SECONDS, settings.llm_timeout_seconds),
+        )
+    except (LLMUnavailable, LLMRateLimited) as exc:
+        retry_after = getattr(exc, "retry_after", None) or 0.5
+        time.sleep(min(max(float(retry_after), 0.5), 2.0))
+        return extract_web_product(
+            page_text,
+            medicine_name,
+            gateway,
+            settings,
+            timeout_s=min(WEB_TIMEOUT_SECONDS, settings.llm_timeout_seconds),
+        )
+
+
 def _web_records(
     item: PrescriptionItem,
     settings: Settings,
@@ -285,12 +317,11 @@ def _web_records(
         if trusted is None:
             continue
         try:
-            product = extract_web_product(
+            product = _extract_web_with_retry(
                 hit.text,
                 search_fields["medicine_name"] or "",
                 llm,
                 settings,
-                timeout_s=min(WEB_TIMEOUT_SECONDS, settings.llm_timeout_seconds),
             )
         except (LLMError, ExtractionFailed):
             # Any extraction failure makes the online lookup unavailable (Req 8.16).

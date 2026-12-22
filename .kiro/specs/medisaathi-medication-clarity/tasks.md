@@ -366,8 +366,8 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
 - [x] 24. Checkpoint - frontend complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 25. Integrate, protect privacy, and document
-  - [~] 25.1 Write backend integration tests
+- [x] 25. Integrate, protect privacy, and document
+  - [x] 25.1 Write backend integration tests
     - Full flow with fake providers: demo load, upload to review, enrichment, accept, safety, schedule accept, dose tracking, recompute on change, error mapping, and CORS
     - _Requirements: 1.8, 5.7, 15.8, 19.10, 23.5, 26.1, 26.2, 27.11, 28.3_
   - [ ]\* 25.2 Write property test for outbound data minimisation
@@ -376,7 +376,7 @@ Backend: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.x, SQLite. Frontend: R
   - [ ]\* 25.3 Write property test for profile deletion cascade
     - **Property 39: Profile deletion cascade**
     - **Validates: Requirements 27.10**
-  - [~] 25.4 Write the documentation
+  - [x] 25.4 Write the documentation
     - README (prerequisites, Tesseract installation on Windows with the Hindi language data, backend and frontend setup, environment variables, run and test commands, demo walkthrough, MVP limitations including handwriting, Medical_Disclaimer), and the files in `docs/`: architecture, API overview, knowledge base format, phrase templates, scheduler rules, web lookup, LLM providers, demo walkthrough, and medical disclaimer in English and Hindi
     - _Requirements: 28.6, 30.1, 30.2, 30.3, 30.4, 30.5, 30.6, 30.7_
   - [ ]\* 25.5 Write smoke tests
