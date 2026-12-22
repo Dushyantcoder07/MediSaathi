@@ -22,6 +22,11 @@ def register(name: str, factory: SearchProviderFactory) -> None:
     _factories[_key(name)] = factory
 
 
+def unregister(name: str) -> None:
+    """Remove a provider. Missing names are ignored. Mainly useful in tests."""
+    _factories.pop(_key(name), None)
+
+
 def registered_names() -> list[str]:
     return sorted(_factories)
 
